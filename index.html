@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <style>
+    #box {
+      width: 200px;
+      height: 200px;
+      background: lightblue;
+      margin: 20px;
+      transition: box-shadow 0.3s ease;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h3>🔧 Customize Box Shadow</h3>
+<div id="box"></div>
+
+<label>
+  Horizontal Offset : <input type="range" id="hOffset" min="-50" max="50" value="10">
+</label>
+
+<label>
+  Vertical Offset : <input type="range" id="vOffset" min="-50" max="50" value="10">
+</label>
+
+<label>
+  Blur Radius: <input type="range" id="blur" min="0" max="50" value="15">
+</label>
+
+<label>
+  Shadow Color: <input type="color" id="color" value="#000000">
+</label>
+
+<script>
+  const box = document.getElementById("box");
+  const hOffset = document.getElementById("hOffset");
+  const vOffset = document.getElementById("vOffset");
+  const blur = document.getElementById("blur");
+  const color = document.getElementById("color");
+
+  function updateShadow() {
+    const h = hOffset.value;
+    const v = vOffset.value;
+    const b = blur.value;
+    const c = color.value;
+
+    box.style.boxShadow = `${h}px ${v}px ${b}px ${c}`;
+  }
+
+  // Add event listeners
+  hOffset.addEventListener("input", updateShadow);
+  vOffset.addEventListener("input", updateShadow);
+  blur.addEventListener("input", updateShadow);
+  color.addEventListener("input", updateShadow);
+
+  updateShadow(); // initialize
+</script>
+
+</body>
+</html>
+
+
+</body>
+</html>
